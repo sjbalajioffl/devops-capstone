@@ -1,0 +1,77 @@
+---
+- name: Deploy Python application
+  hosts: local
+  vars:
+    app_dir: "{{ ansible_facts['env']['HOME'] }}/hello-ansible"
+    image_name: hello-app-ansible
+    image_tag: v1
+    container_name: hello-ansible
+    app_port: 5002
+
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/{{ item }}"
+        dest: "{{ app_dir }}/{{ item }}"
+        mode: '0644'
+      loop:
+        - app.py
+        - requirements.txt
+        - Dockerfile
+        - .dockerignore
+      register: copied_files
+
+    - name: Check whether image exists
+      ansible.builtin.command: >
+        docker image inspect {{ image_name }}:{{ image_tag }}
+      register: image_check
+      changed_when: false
+      failed_when: false
+
+    - name: Build Docker image
+      ansible.builtin.command: >
+        docker build -t {{ image_name }}:{{ image_tag }} .
+      args:
+        chdir: "{{ app_dir }}"
+      when: copied_files.changed or image_check.rc != 0
+      register: image_build
+
+    - name: Check whether container exists
+      ansible.builtin.command: >
+        docker container inspect {{ container_name }}
+      register: container_check
+      changed_when: false
+      failed_when: false
+
+    - name: Remove old container if image changed
+      ansible.builtin.command: docker rm -f {{ container_name }}
+      when: container_check.rc == 0 and image_build.changed
+
+    - name: Run application container
+      ansible.builtin.command: >
+        docker run -d --name {{ container_name }}
+        -p {{ app_port }}:5000
+        {{ image_name }}:{{ image_tag }}
+      when: container_check.rc != 0 or image_build.changed
+
+    - name: Start existing container if stopped
+      ansible.builtin.command: docker start {{ container_name }}
+      when:
+        - container_check.rc == 0
+        - not image_build.changed
+        - not (container_check.stdout | from_json)[0].State.Running
+
+    - name: Verify application response
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}"
+        status_code: 200
+      register: result
+      until: result.status == 200
+      retries: 5
+      delay: 3

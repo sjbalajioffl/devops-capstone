@@ -3,56 +3,18 @@
 
 
 
-#### 1. Create app.py
+#### 1. Create app.py and requirements.txt
 
 ```bash
 nano app.py
-```
-
-```bash
-import os
-from flask import Flask
-
-app = Flask(__name__)
-
-DATA_FILE = os.path.join(os.getenv("DATA_DIR", "/data"), "visits.txt")
-
-@app.route("/")
-def hello():
-    os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
-
-    count = 0
-
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE) as f:
-            count = int(f.read() or 0)
-
-    count += 1
-
-    with open(DATA_FILE, "w") as f:
-        f.write(str(count))
-
-    greeting = os.getenv("GREETING", "Hello from Python")
-
-    return f"{greeting}! Visits: {count}\n"
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
-```
-
-#### 2. Create requirements.txt
-
-```bash
 nano requirements.txt
 ```
 
-```bash
-flask
-```
+![Output](screenshots/q0-1.png)
 
-#### 3. Screenshot
+#### 2. Output
 
-![Git push output](screenshots/q0.png)
+![Git push output](screenshots/q0-2.png)
 
 
 
@@ -383,3 +345,69 @@ minikube image ls | grep hello-app
 - Scheduler: Selects suitable nodes for newly created pods.
 - etcd: Stores cluster configuration and state.
 - Kubelet: Ensures that containers assigned to its node are running as expected.
+
+
+
+### Question 9: Kubernetes Containers
+
+#### 1. Create Deployment and NodePort Service
+
+```bash
+nano deployment.yaml
+nano service.yaml
+
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+kubectl get services -n capstone
+```
+
+#### 2. Access the application
+
+```bash
+minikube service hello-service -n capstone --url
+```
+
+![Output](screenshots/q9-1.png)
+
+#### 3. Scale replicas and verify pod replacement
+
+```bash
+kubectl scale deployment hello-app --replicas=4 -n capstone
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+
+POD=$(kubectl get pods -n capstone -l app=hello-app -o jsonpath='{.items[0].metadata.name}')
+
+kubectl delete pod "$POD" -n capstone
+kubectl get pods -n capstone
+```
+
+![Output](screenshots/q9-2.png)
+
+#### 4. Perform a rolling update
+
+```bash
+nano app.py
+docker build -t hello-app:v3 .
+minikube image load hello-app:v3
+
+kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+kubectl rollout status deployment/hello-app -n capstone
+kubectl rollout history deployment/hello-app -n capstone
+```
+
+![Output](screenshots/q9-3.png)
+
+#### 5. Roll back the Deployment
+
+```bash
+kubectl rollout undo deployment/hello-app -n capstone
+kubectl rollout status deployment/hello-app -n capstone
+kubectl rollout history deployment/hello-app -n capstone
+kubectl get pods -n capstone
+```
+
+![Output](screenshots/q9-4.png)

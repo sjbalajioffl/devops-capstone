@@ -241,3 +241,60 @@ docker volume inspect hello-data
 Named Volume: Docker manages it; We can name it; When container gets removed, storage also deleted.
 
 Bind Mount: User provide local address of the storage; Address is the name here; When container gets removed, storage is not deleted.
+
+
+
+
+### Question 6: Docker Network
+
+#### 1. Create a bridge network and test between them
+
+```bash
+docker network create hello-net
+docker run -d --name web1 --network hello-net hello-app:v2
+docker run -d --name web2 --network hello-net hello-app:v2
+```
+
+```bash
+docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+```
+
+![Output](screenshots/q6-1.png)
+
+#### 2. Inspect the network
+
+```bash
+docker network inspect hello-net
+```
+
+| Container | IP Address |
+|---|---|
+| web1 | 172.18.0.2 |
+| web2 | 172.18.0.3 |
+
+![Output](screenshots/q6-2.png)
+
+#### 3. Test the default bridge network
+
+```bash
+docker rm -f web1 web2
+
+docker run -d --name web1 --network bridge hello-app:v2
+docker run -d --name web2 --network bridge hello-app:v2
+
+docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000', timeout=5).read().decode())"
+```
+
+![Output](screenshots/q6-3.png)
+
+#### 4. Inspect the network
+
+```bash
+docker network inspect hello-net
+```
+
+![Output](screenshots/q6-4.png)
+
+#### 5. Explanation
+
+A custom bridge network provides automatic DNS resolution, allowing containers to communicate using their names. The default bridge network does not provide automatic container name resolution, so containers normally communicate using IP addresses.

@@ -47,3 +47,7 @@ nano requirements.txt
 ```bash
 flask
 ```
+
+#### 3. Screenshot
+
+![Git push output](screenshots/setup-git-push.png)

@@ -298,3 +298,49 @@ docker network inspect hello-net
 #### 5. Explanation
 
 A custom bridge network provides automatic DNS resolution, allowing containers to communicate using their names. The default bridge network does not provide automatic container name resolution, so containers normally communicate using IP addresses.
+
+
+
+
+### Question 7: Docker Compose
+
+#### 1. Create configuration files
+
+```bash
+nano .env
+```
+
+GREETING="Hello from Docker Compose"
+
+```bash
+nano docker-compose.yml
+```
+
+![Output](screenshots/q7-1.png)
+
+#### 2. Start the service
+
+```bash
+docker compose up -d --build
+```
+
+![Output](screenshots/q7-2.png)
+
+#### 3. Check status, Test the service and Take it down
+
+```bash
+docker compose ps
+docker compose logs
+```
+
+```bash
+curl http://localhost:5000
+curl http://localhost:5003
+```
+
+```bash
+docker compose down
+docker volume ls
+```
+
+![Output](screenshots/q7-3.png)

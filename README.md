@@ -1,6 +1,8 @@
 ## JAYABALAJI S-231001073
 ## DevOps Capstone Project
 
+
+
 #### 1. Create app.py
 
 ```bash
@@ -52,19 +54,22 @@ flask
 
 ![Git push output](screenshots/setup-git-push.png)
 
+
+
 ### Question 1: Jira
 
 #### Backlog
 
-![Jira Backlog](screenshots/q1-backlog.png)
+![Jira Backlog](screenshots/q1-1.png)
 
 #### Active Sprint Board - Before Completion
 
-![Sprint Board](screenshots/q1-board-start.png)
+![Sprint Board](screenshots/q1-2.png)
 
 #### Active Sprint Board - After Completion
 
-![Sprint Board](screenshots/q1-board-end.png)
+![Sprint Board](screenshots/q1-3.png)
+
 
 
 ### Question 2: Docker Basics
@@ -119,3 +124,40 @@ docker rm web-test
 The difference between an image and a container is that image is template to create container whereas container is instance of image.
 
 Example: nginx:alpine is an image, while web-test is a container created from that image.
+
+
+
+### Question 3: Docker Pull
+
+#### 1. Pull Docker images and compare its sizes
+
+```bash
+docker pull python:3.12-slim
+docker pull nginx:alpine
+docker pull python:3.12
+```
+
+```bash
+docker images python
+docker images nginx
+```
+
+#### 2. Display and pull the image using digest
+
+```bash
+docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}'
+```
+
+```bash
+DIGEST=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')
+docker pull "$DIGEST"
+```
+
+![Output](screenshots/q3.png)
+
+#### 3. Why using the latest tag in production is risky
+
+Day 1, we worked on version 1.0 and our production runs without any error. Day 2, they have updated as version 1.1 and it leads to some errors because version 1.1 doesn't necessarily needs to follow same as version 1.0. So, using latest tag in production is risky
+
+
+

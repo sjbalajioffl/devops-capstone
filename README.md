@@ -540,13 +540,15 @@ nano test_app.py
 nano Jenkinsfile
 ```
 
-![Output](screenshots/q12-1.png)
-![Output](screenshots/q12-2.png)
+![Output](screenshots/qn12-1.png)
+![Output](screenshots/qn12-2.png)
 
 #### 3. Configure Jenkins Pipeline
 
 Created a Pipeline job named Hello-DevOps using Pipeline script from SCM.
 
+| Field | Value |
+|---|---|
 | Repository URL | https://github.com/sjbalajioffl/devops-capstone.git |
 | Credentials | None, if repository is public |
 | Branch | Specifier	*/main | 
@@ -700,4 +702,4 @@ docker exec jenkins curl http://localhost:5001
 
 Second Build: Hello from Python V4! Visits: 5
 
-![Output](screenshots/q12-3.png)
+![Output](screenshots/qn12-3.png)

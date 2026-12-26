@@ -201,3 +201,43 @@ docker push sjbalajioffcl/hello-app:v2
 Docker Hub: https://hub.docker.com/r/sjbalajioffcl/hello-app
 
 ![Output](screenshots/q4-3.png)
+
+
+
+
+### Question 5: Docker Volume
+
+#### 1. Create a named volume and run the container
+
+```bash
+docker volume create hello-data
+docker run -d --name hello-vol1 -p 5000:5000 -v hello-data:/data hello-app:v2
+
+curl http://localhost:5000
+curl http://localhost:5000
+curl http://localhost:5000
+curl http://localhost:5000
+curl http://localhost:5000
+```
+
+#### 2. Verify data persistence
+
+```bash
+docker stop hello-vol1
+docker rm hello-vol1
+
+docker run -d --name hello-vol2 -p 5000:5000 -v hello-data:/data hello-app:v2
+
+curl http://localhost:5000
+curl http://localhost:5000
+
+docker volume inspect hello-data
+```
+
+![Output](screenshots/q5.png)
+
+#### 3. Difference between named volumes and bind mounts
+
+Named Volume: Docker manages it; We can name it; When container gets removed, storage also deleted.
+
+Bind Mount: User provide local address of the storage; Address is the name here; When container gets removed, storage is not deleted.

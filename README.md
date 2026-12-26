@@ -66,3 +66,56 @@ flask
 
 ![Sprint Board](screenshots/q1-board-end.png)
 
+
+### Question 2: Docker Basics
+
+#### 1. Docker version and run nginx
+
+```bash
+docker --version
+docker info
+```
+
+```bash
+docker run -d --name web-test -p 8081:80 nginx:alpine
+docker ps
+```
+
+![Output](screenshots/q2-1.png)
+
+![Output](screenshots/q2-2.png)
+
+Opened  http://localhost:8081
+
+![Output](screenshots/q2-3.png)
+
+#### 2. View logs, inspect, stop, restart and delete the container
+
+```bash
+docker logs web-test
+```
+
+![Output](screenshots/q2-4.png)
+
+```bash
+docker inspect web-test
+```
+
+Container IP address: 172.17.0.2
+
+```bash
+docker stop web-test
+docker restart web-test
+docker stop web-test
+docker rm web-test
+```
+
+![Output](screenshots/q2-5.png)
+
+![Output](screenshots/q2-6.png)
+
+#### 3. Difference between Image and Container
+
+The difference between an image and a container is that image is template to create container whereas container is instance of image.
+
+Example: nginx:alpine is an image, while web-test is a container created from that image.

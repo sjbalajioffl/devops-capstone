@@ -482,3 +482,42 @@ kubectl exec -n capstone deployment/hello-app -- cat /config/settings.txt
 
 - emptyDir: Temporary storage associated with a Pod. Data is deleted when the Pod is removed.
 - PersistentVolumeClaim: Provides persistent storage that survives Pod deletion and recreation.
+
+
+
+
+### Question 11: Ansible Playbook
+
+#### 1. Create inventory and playbook
+
+```bash
+nano inventory.ini
+nano deploy.yml
+```
+
+- [Inventory](inventory.ini)
+- [Ansible Playbook](deploy.yml)
+
+#### 2. Execute the playbook for the first time
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml
+curl http://localhost:5002
+```
+
+![Output](screenshots/qn11-1.png)
+
+#### 3. Execute the playbook for the second time
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml
+```
+
+![Output](screenshots/qn11-2.png)
+
+#### 4. Verify idempotency
+
+| Execution | Changed | Failed |
+|---|---:|---:|
+| First run | 4 | 0 |
+| Second run | 0 | 0 |

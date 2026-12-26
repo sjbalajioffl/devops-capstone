@@ -495,8 +495,8 @@ nano inventory.ini
 nano deploy.yml
 ```
 
-- [Inventory](inventory.ini)
-- [Ansible Playbook](deploy.yml)
+![Output](screenshots/qn11-1.png)
+![Output](screenshots/qn11-2.png)
 
 #### 2. Execute the playbook for the first time
 
@@ -505,7 +505,7 @@ ansible-playbook -i inventory.ini deploy.yml
 curl http://localhost:5002
 ```
 
-![Output](screenshots/qn11-1.png)
+![Output](screenshots/qn11-3.png)
 
 #### 3. Execute the playbook for the second time
 
@@ -513,7 +513,7 @@ curl http://localhost:5002
 ansible-playbook -i inventory.ini deploy.yml
 ```
 
-![Output](screenshots/qn11-2.png)
+![Output](screenshots/qn11-4.png)
 
 #### 4. Verify idempotency
 
@@ -521,3 +521,183 @@ ansible-playbook -i inventory.ini deploy.yml
 |---|---:|---:|
 | First run | 4 | 0 |
 | Second run | 0 | 0 |
+
+
+
+
+### Question 12: Jenkins Pipeline
+
+#### 1. Install Python dependencies on Jenkins server
+
+```bash
+docker exec -u root jenkins sh -c "apt-get update && apt-get install -y python3 python3-venv curl git"
+```
+
+#### 2. Create test file and Jenkinsfile
+
+```bash
+nano test_app.py
+nano Jenkinsfile
+```
+
+![Output](screenshots/q12-1.png)
+![Output](screenshots/q12-2.png)
+
+#### 3. Configure Jenkins Pipeline
+
+Created a Pipeline job named Hello-DevOps using Pipeline script from SCM.
+
+| Repository URL | https://github.com/sjbalajioffl/devops-capstone.git |
+| Credentials | None, if repository is public |
+| Branch | Specifier	*/main | 
+| Script Path	| Jenkinsfile |
+
+Pipeline stages:
+- Checkout
+- Setup
+- Test
+- Deploy
+- Verify
+
+#### 4. Execute the first build
+
+The application test passed and the build completed successfully.
+
+```bash
+Started by user Jayabalaji
+
+Obtained Jenkinsfile from git https://github.com/sjbalajioffl/devops-capstone.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins
+ in /var/jenkins_home/workspace/Hello-DevOps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/sjbalajioffl/devops-capstone.git
+ > git init /var/jenkins_home/workspace/Hello-DevOps # timeout=10
+Fetching upstream changes from https://github.com/sjbalajioffl/devops-capstone.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/sjbalajioffl/devops-capstone.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/sjbalajioffl/devops-capstone.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision d58fe31a66b326d4549712664801a67fe4f1fb21 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f d58fe31a66b326d4549712664801a67fe4f1fb21 # timeout=10
+Commit message: "Q12 ongoing"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Setup)
+[Pipeline] sh
++ python3 -m venv .venv
++ .venv/bin/pip install -r requirements.txt pytest
+Collecting pytest
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting flask (from -r requirements.txt (line 1))
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting iniconfig>=2 (from pytest)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest)
+  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 3.0 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Installing collected packages: pygments, pluggy, packaging, markupsafe, itsdangerous, iniconfig, click, blinker, werkzeug, pytest, jinja2, flask
+
+Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0 werkzeug-3.1.9
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ .venv/bin/python -m pytest -q
+.                                                                        [100%]
+1 passed in 0.08s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] sh
++ [ -f app.pid ]
++ mkdir -p /var/jenkins_home/workspace/Hello-DevOps/data
++ export DATA_DIR=/var/jenkins_home/workspace/Hello-DevOps/data
++ echo 390
++ JENKINS_NODE_COOKIE=dontKillMe nohup .venv/bin/flask --app app run --host=0.0.0.0 --port=5001
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+[Pipeline] sh
++ curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://localhost:5001
+Hello from Python V3! Visits: 1
++ echo 1
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+```
+
+#### 5. Execute the first build
+
+```bash
+docker exec jenkins curl http://localhost:5001
+docker exec jenkins curl http://localhost:5001
+```
+
+First Build: Hello from Python V3! Visits: 3
+
+#### 6. Update the application and execute the second build
+
+```bash
+nano app.py
+```
+
+Changed from  greeting = os.getenv("GREETING", "Hello from Python V3")  to  greeting = os.getenv("GREETING", "Hello from Python V4")
+
+```bash
+docker exec jenkins curl http://localhost:5001
+```
+
+Second Build: Hello from Python V4! Visits: 5
+
+![Output](screenshots/q12-3.png)

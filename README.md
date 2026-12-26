@@ -411,3 +411,74 @@ kubectl get pods -n capstone
 ```
 
 ![Output](screenshots/q9-4.png)
+
+
+
+
+### Question 10: Kubernetes Volume
+
+#### 1. Create PersistentVolumeClaim and ConfigMap
+
+```bash
+nano pvc.yaml
+nano configmap.yaml
+```
+
+![Output](screenshots/qn10-1.png)
+
+```bash
+kubectl apply -f pvc.yaml
+kubectl get pv,pvc -n capstone
+
+nano configmap.yaml
+kubectl apply -f configmap.yaml
+```
+
+#### 2. Scale the Deployment and mount volumes
+
+```bash
+nano deployment-volume.yaml
+```
+
+![Output](screenshots/qn10-2.png)
+
+```bash
+kubectl scale deployment hello-app --replicas=1 -n capstone
+kubectl apply -f deployment-volume.yaml
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+kubectl get pv,pvc -n capstone
+```
+
+#### 3. Verify data persistence
+
+```bash
+kubectl exec -n capstone deployment/hello-app -- python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000').read().decode())"
+```
+
+Visit count before deletion: 11
+
+```bash
+POD=$(kubectl get pods -n capstone -l app=hello-app -o jsonpath='{.items[0].metadata.name}')
+
+kubectl delete pod "$POD" -n capstone
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+
+kubectl exec -n capstone deployment/hello-app -- python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000').read().decode())"
+```
+
+Visit count after pod replacement: 27
+
+#### 4. Verify ConfigMap
+
+```bash
+kubectl exec -n capstone deployment/hello-app -- cat /config/settings.txt
+```
+
+![Output](screenshots/qn10-3.png)
+
+#### 5. Difference between emptyDir and PVC
+
+- emptyDir: Temporary storage associated with a Pod. Data is deleted when the Pod is removed.
+- PersistentVolumeClaim: Provides persistent storage that survives Pod deletion and recreation.

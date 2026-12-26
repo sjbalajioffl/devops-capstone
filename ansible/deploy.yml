@@ -17,7 +17,7 @@
 
     - name: Copy application files
       ansible.builtin.copy:
-        src: "{{ playbook_dir }}/{{ item }}"
+        src: "{{ playbook_dir }}/../{{ item }}"
         dest: "{{ app_dir }}/{{ item }}"
         mode: '0644'
       loop:

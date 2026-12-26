@@ -51,3 +51,18 @@ flask
 #### 3. Screenshot
 
 ![Git push output](screenshots/setup-git-push.png)
+
+### Question 1: Jira
+
+#### Backlog
+
+![Jira Backlog](screenshots/q1-backlog.png)
+
+#### Active Sprint Board - Before Completion
+
+![Sprint Board](screenshots/q1-board-start.png)
+
+#### Active Sprint Board - After Completion
+
+![Sprint Board](screenshots/q1-board-end.png)
+

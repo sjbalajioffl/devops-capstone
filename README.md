@@ -161,3 +161,43 @@ Day 1, we worked on version 1.0 and our production runs without any error. Day 2
 
 
 
+### Question 4: Docker Image
+
+#### 1. Create Dockerfile and .dockerignore
+
+```bash
+nano Dockerfile
+nano .dockerignore
+```
+
+![Output](screenshots/q4-1.png)
+
+#### 2. Build and test version 1
+
+```bash
+docker build -t hello-app:v1 .
+docker run -d --name hello-v1 -p 5000:5000 hello-app:v1
+curl http://localhost:5000
+docker stop hello-v1
+docker rm hello-v1
+```
+
+![Output](screenshots/q4-2.png)
+
+#### 3. Modify & build version 2 and push to Docker Hub
+
+```bash
+nano app.py
+```
+
+Changed from  greeting = os.getenv("GREETING", "Hello from Python")  to  greeting = os.getenv("GREETING", "Hello from Python V2")
+
+```bash
+docker build -t hello-app:v2 .
+docker tag hello-app:v2 sjbalajioffcl/hello-app:v2
+docker push sjbalajioffcl/hello-app:v2
+```
+
+Docker Hub: https://hub.docker.com/r/sjbalajioffcl/hello-app
+
+![Output](screenshots/q4-3.png)

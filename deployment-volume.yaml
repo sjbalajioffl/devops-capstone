@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+  namespace: capstone
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-app
+  template:
+    metadata:
+      labels:
+        app: hello-app
+    spec:
+      securityContext:
+        fsGroup: 10001
+      containers:
+        - name: hello-app
+          image: hello-app:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          volumeMounts:
+            - name: app-data
+              mountPath: /data
+            - name: app-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: app-data
+          persistentVolumeClaim:
+            claimName: hello-pvc
+        - name: app-config
+          configMap:
+            name: hello-config

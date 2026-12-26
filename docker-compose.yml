@@ -1,0 +1,37 @@
+services:
+  web1:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - shared-data:/data
+    networks:
+      - compose-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web2:
+    build: .
+    ports:
+      - "5003:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - shared-data:/data
+    networks:
+      - compose-net
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  shared-data:
+
+networks:
+  compose-net:
+    driver: bridge

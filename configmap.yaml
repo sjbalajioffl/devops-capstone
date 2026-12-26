@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-config
+  namespace: capstone
+data:
+  settings.txt: |
+    Application: Hello DevOps
+    Environment: Development

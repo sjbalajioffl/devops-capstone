@@ -20,7 +20,7 @@ def hello():
     with open(DATA_FILE, "w") as f:
         f.write(str(count))
 
-    greeting = os.getenv("GREETING", "Hello from Python V2")
+    greeting = os.getenv("GREETING", "Hello from Python V3")
 
     return f"{greeting}! Visits: {count}\n"
 

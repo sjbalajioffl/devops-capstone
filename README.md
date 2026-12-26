@@ -52,7 +52,7 @@ flask
 
 #### 3. Screenshot
 
-![Git push output](screenshots/setup-git-push.png)
+![Git push output](screenshots/q0.png)
 
 
 
@@ -344,3 +344,42 @@ docker volume ls
 ```
 
 ![Output](screenshots/q7-3.png)
+
+
+
+
+### Question 8: Kubernetes on Minikube
+
+#### 1. Start Minikube using Docker driver
+
+```bash
+minikube start --driver=docker
+minikube status
+```
+
+#### 2. Display cluster information, nodes and system pods
+
+```bash
+kubectl cluster-info
+kubectl get nodes
+kubectl get pods -n kube-system
+```
+
+#### 3. Create namespace and load Docker image
+
+```bash
+kubectl create namespace capstone
+kubectl get namespaces
+
+minikube image load hello-app:v2
+minikube image ls | grep hello-app
+```
+
+![Output](screenshots/q8.png)
+
+#### 4. Roles of Kubernetes components
+
+- API Server: Receives and processes requests to manage the Kubernetes cluster.
+- Scheduler: Selects suitable nodes for newly created pods.
+- etcd: Stores cluster configuration and state.
+- Kubelet: Ensures that containers assigned to its node are running as expected.
